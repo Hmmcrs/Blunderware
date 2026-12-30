@@ -1,0 +1,70 @@
+name: Windows build and tests
+on:
+  pull_request:
+  push:
+    branches: [main]
+    tags: ['v*']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: windows-2022
+    timeout-minutes: 45
+    env:
+      PYTHONUTF8: '1'
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.13.7'
+          architecture: x64
+      - name: Install locked dependencies
+        run: |
+          python -m venv .venv
+          "$PWD\.venv\Scripts" >> $env:GITHUB_PATH
+          .\.venv\Scripts\python.exe -m pip install -r requirements.lock
+      - run: python -m pip check
+      - run: ruff check --select E9,F63,F7,F82 --exclude engines --exclude .venv .
+      - run: python scripts/engine.py
+      - run: python -m unittest discover -s tests
+      - name: Locate NSIS
+        run: |
+          $bin = Join-Path ([Environment]::GetFolderPath('ProgramFilesX86')) 'NSIS'
+          if (!(Test-Path "$bin\makensis.exe")) {
+            choco install nsis -y --no-progress
+          }
+          if (!(Test-Path "$bin\makensis.exe")) { throw 'NSIS missing' }
+          $bin >> $env:GITHUB_PATH
+      - name: Build and smoke-test both Windows layouts
+        run: python build_windows.py
+      - name: Check release version and generate checksums
+        run: |
+          if ($env:GITHUB_REF_TYPE -eq 'tag') {
+            python scripts/release.py $env:GITHUB_REF_NAME
+          } else {
+            python scripts/release.py
+          }
+      - name: Collect matching component sources
+        if: github.ref_type == 'tag' || github.event_name == 'workflow_dispatch'
+        run: python scripts/sources.py
+      - run: ./scripts/verify.ps1
+      - run: ./scripts/test-installer.ps1
+      - name: Save reviewable release files
+        if: github.ref_type == 'tag' || github.event_name == 'workflow_dispatch'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: Blunderware-Windows-x64
+          if-no-files-found: error
+          compression-level: 0
+          path: |
+            release/Blunderware-Setup.exe
+            release/Blunderware.exe
+            release/Blunderware-Windows-x64.zip
+            release/Corresponding-Source.zip
+            release/SHA256SUMS.txt
+            CHANGELOG.md

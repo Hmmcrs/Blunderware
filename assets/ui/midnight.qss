@@ -1,0 +1,35 @@
+/* Midnight overrides the Silver palette without changing the layout. */
+QWidget { color: #e1e7ff; }
+QMainWindow, QWidget#shell, QWidget#settings, QScrollArea { background: #161d3b; }
+QLabel#section { color: #ffde98; }
+QFrame#rule { border-top-color: #080d21; border-bottom-color: #374672; }
+QSpinBox, QDoubleSpinBox, QComboBox, QLabel#filename {
+    background: #0c1128; color: #f0f3ff;
+    border-color: #06091b #42517d #42517d #06091b;
+    selection-background-color: #465eaa;
+}
+QLabel#filename { color: #c3d4ff; }
+QSpinBox:focus, QDoubleSpinBox:focus, QComboBox:focus { border-color: #91aaff; }
+QComboBox QAbstractItemView, QMenu {
+    background: #1d284e; color: #eff2ff; border: 1px solid #6378ab;
+    selection-background-color: #405893; selection-color: #ffffff;
+}
+QMenu::item:selected { background: #405893; }
+QMenu::separator { height: 1px; background: #485989; }
+QSpinBox::up-button, QDoubleSpinBox::up-button, QSpinBox::down-button, QDoubleSpinBox::down-button, QComboBox::drop-down {
+    background: #31416f; border-color: #516598 #121932 #121932 #516598;
+}
+QSpinBox::up-button:hover, QDoubleSpinBox::up-button:hover, QSpinBox::down-button:hover, QDoubleSpinBox::down-button:hover, QComboBox::drop-down:hover { background: #4a6097; }
+QSpinBox::up-arrow, QDoubleSpinBox::up-arrow { image: url('__UI__/midnight-up.svg'); }
+QSpinBox::down-arrow, QDoubleSpinBox::down-arrow, QComboBox::down-arrow { image: url('__UI__/midnight-down.svg'); }
+QPushButton { background: #30416e; color: #eef2ff; border-color: #5e72a6 #080e23 #080e23 #5e72a6; }
+QPushButton:hover { background: #40558b; }
+QPushButton:focus, QCheckBox:hover, QCheckBox:focus { color: #ffde98; }
+QPushButton:pressed { background: #243359; border-color: #080e23 #53689a #53689a #080e23; }
+QPushButton:disabled { color: #9da9c9; }
+QCheckBox::indicator { background: #0c1128; border-color: #06091b #536591 #536591 #06091b; }
+QCheckBox::indicator:checked { background: #ffda8f; border-color: #ad7638 #ffedc5 #ffedc5 #ad7638; }
+QToolTip { color: #f2f4ff; background: #27355d; border-color: #8396c9; }
+QFrame#console { background: #0b1027; border-top-color: #3a4876; }
+QScrollBar:vertical { background: #0c1128; }
+QScrollBar::handle:vertical { background: #324570; border-color: #536799 #080e23 #080e23 #536799; }

@@ -1,0 +1,16 @@
+VSVersionInfo(
+    ffi=FixedFileInfo(filevers=(1, 0, 8, 0), prodvers=(1, 0, 8, 0),
+                      mask=0x3f, flags=0, OS=0x40004, fileType=1,
+                      subtype=0, date=(0, 0)),
+    kids=[
+        StringFileInfo([StringTable('040904b0', [
+            StringStruct('FileDescription', 'Blunderware Chess Analyzer'),
+            StringStruct('FileVersion', '1.0.8.0'),
+            StringStruct('InternalName', 'Blunderware'),
+            StringStruct('OriginalFilename', 'Blunderware.exe'),
+            StringStruct('ProductName', 'Blunderware'),
+            StringStruct('ProductVersion', '1.0.8')
+        ])]),
+        VarFileInfo([VarStruct('Translation', [1033, 1200])])
+    ]
+)
